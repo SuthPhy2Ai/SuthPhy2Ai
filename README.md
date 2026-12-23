@@ -27,7 +27,7 @@
 
 Freshly minted **Ph.D. in Materials Informatics** (Shanghai University)—still trying to convince stubborn neural networks to respect crystallographic space groups and Schrödinger's equation *(spoiler: symmetry helps a lot)*.
 
-By day, I compress millions of DFT core-hours into millisecond equivariant models for electron densities, Hamiltonians, and crystal generation; by night, I turn quantum fields and reciprocal lattices into the interactive browser toys below.
+By day, I compress millions of DFT core-hours into millisecond equivariant models for electron densities, Hamiltonians, and crystal generation; by night, I turn quantum orbitals and crystal lattices into the interactive browser toys below.
 
 ---
 
@@ -40,8 +40,6 @@ All interactive visualizers below run directly in the browser on GitHub Pages:
 | **🌐 E3NN Spherical Harmonics Visualizer** | Real-time interactive 3D rendering of (<i>l</i>, <i>m</i>) spherical harmonics basis functions in `E(3)`-equivariant neural networks | [![Launch](https://img.shields.io/badge/Launch_3D_Demo-0ea5e9?style=flat-square&logo=webgl&logoColor=white)](https://suthphy2ai.github.io/personal-website/e3nn-viz/) |
 | **⚡ DeePAW · Charge Density Predictor** | Sub-angstrom crystalline charge density representation integrating the PAW formalism with `E(3)`-equivariant GNNs | [![Launch](https://img.shields.io/badge/Launch_Demo-8b5cf6?style=flat-square&logo=atom&logoColor=white)](https://suthphy2ai.github.io/personal-website/deepaw/) |
 | **💎 CrystaLogic AI** | Deep-learning-assisted 3D crystal structure generation, symmetry inspection, and interactive unit-cell editing | [![Launch](https://img.shields.io/badge/Launch_Demo-10b981?style=flat-square&logo=codepen&logoColor=white)](https://suthphy2ai.github.io/personal-website/crystalogic-ai/) |
-| **📡 Diffraction · Vectorized Matter** | Crystallographic diffraction reconstruction and vectorized reciprocal-space exploration | [![Launch](https://img.shields.io/badge/Launch_Demo-f59e0b?style=flat-square&logo=sparkles&logoColor=white)](https://suthphy2ai.github.io/personal-website/diffraction/) |
-| **🧬 NeuroCell · Bio-Digital Interface** | Immersive neural-microscopic generative visual interface | [![Launch](https://img.shields.io/badge/Launch_Demo-ec4899?style=flat-square&logo=safari&logoColor=white)](https://suthphy2ai.github.io/personal-website/neurocell/) |
 
 ---
 
