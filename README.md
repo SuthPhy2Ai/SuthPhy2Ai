@@ -25,7 +25,9 @@
 
 ### 👋 About Me
 
-I hold a Ph.D. in Materials Informatics from Shanghai University and work at the intersection of condensed-matter physics, first-principles calculations, and geometric deep learning. My research focuses on developing symmetry-aware neural networks for electronic structure modeling, inverse crystal design, and autonomous materials discovery.
+Freshly minted **Ph.D. in Materials Informatics** (Shanghai University)—still trying to convince stubborn neural networks to respect crystallographic space groups and Schrödinger's equation *(spoiler: symmetry helps a lot)*.
+
+By day, I compress millions of DFT core-hours into millisecond equivariant models for electron densities, Hamiltonians, and crystal generation; by night, I turn quantum fields and reciprocal lattices into the interactive browser toys below.
 
 ---
 
