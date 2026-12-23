@@ -25,7 +25,7 @@
 
 ### 👋 About Me
 
-I am a PhD candidate in Materials Informatics at Shanghai University, working at the intersection of condensed-matter physics, first-principles calculations, and geometric deep learning. My research focuses on developing symmetry-aware neural networks for electronic structure modeling, inverse crystal design, and autonomous materials discovery.
+I hold a Ph.D. in Materials Informatics from Shanghai University and work at the intersection of condensed-matter physics, first-principles calculations, and geometric deep learning. My research focuses on developing symmetry-aware neural networks for electronic structure modeling, inverse crystal design, and autonomous materials discovery.
 
 ---
 
