@@ -68,15 +68,15 @@ All interactive visualizers below run directly in the browser on GitHub Pages:
 - `2026.11` · [**EPIC: Differentiable Energy-Force Consistent Uncertainty Quantification and Propagation for Machine-Learned Interatomic Potentials**](https://arxiv.org/abs/2611.00942) — *arXiv:2611.00942*
 - `2026.11` · [**Engineering acid-tolerant RuO<sub>2</sub> through dual modulation of d-band center and local proton environment for stable oxygen evolution reaction**](https://doi.org/10.1016/j.cej.2026.181481) — *Chemical Engineering Journal*
 - `2026.11` · [**Learning Work Function via Implicit Reasoning on Electrostatic Potential Landscapes**](https://doi.org/10.1002/advs.77166) — *Advanced Science*
+- `2026.10` · [**CLRe: A Synergistic Dual-Engine Framework for One-Step Retrosynthesis Prediction**](https://doi.org/10.1002/advs.76827) — *Advanced Science*
 
 <details>
-<summary><b>📚 View Earlier &amp; Co-Authored Publications (35 more · Adv. Sci., npj Comput. Mater., Commun. Phys., PRB, APL, ...)</b></summary>
+<summary><b>📚 View Earlier &amp; Co-Authored Publications (34 more · Adv. Sci., npj Comput. Mater., Commun. Phys., PRB, APL, ...)</b></summary>
 
 - `2026.09` · [**Single-atom edge site evolution in layered supports: a first-principles investigation**](https://doi.org/10.1007/s11426-026-3661-8) — *Science China Chemistry*
 - `2026.08` · [**A comprehensive Hirshfeld and iterative-Hirshfeld dataset for 5080 inorganic materials from first-principles calculations**](https://doi.org/10.1016/j.dib.2026.113228) — *Data in Brief*
 - `2026.08` · [**Skill-Based Autonomous Agents for Material Creep Database Construction**](https://doi.org/10.3390/app16157819) — *Applied Sciences*
 - `2026.08` · [**Resolving lithium distribution in the T1 phase of Al-Cu-Li alloys via crystallography-guided atom probe tomography**](https://doi.org/10.1016/j.matchar.2026.116509) — *Materials Characterization*
-- `2026.07` · [**CLRe: A Synergistic Dual-Engine Framework for One-Step Retrosynthesis Prediction**](https://doi.org/10.1002/advs.76827) — *Advanced Science*
 - `2026.07` · [**Revealing rearrangement of local short-range order in metastable liquid metal under static magnetic field**](https://doi.org/10.21203/rs.3.rs-9875186/v1) — *Research Square Preprint*
 - `2026.06` · [**L-Cysteine-Assisted Reconstruction of CuS/Cu(OH)<sub>2</sub> Heterostructure via Cu–S Bond Stabilization for Efficient CO<sub>2</sub> Electroreduction to Formate**](https://doi.org/10.1016/j.apcatb.2026.127129) — *Applied Catalysis B: Environment and Energy*
 - `2026.04` · [**Selenium-tellurium alloy for improved performance of Te-based cathodes in sodium-ion batteries: Distinct reaction kinetics**](https://doi.org/10.1016/j.cej.2026.176786) — *Chemical Engineering Journal*

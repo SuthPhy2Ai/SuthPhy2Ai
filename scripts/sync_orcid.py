@@ -24,7 +24,7 @@ OPENALEX_API_URL = (
     "type:article|preprint|review|book-chapter&sort=publication_date:desc&per-page=100"
     "&select=doi,title,publication_year,publication_date,type,primary_location"
 )
-FEATURED_COUNT = 10
+FEATURED_COUNT = 11
 
 
 def fetch_json(url: str, headers: dict[str, str], retries: int = 3) -> dict:

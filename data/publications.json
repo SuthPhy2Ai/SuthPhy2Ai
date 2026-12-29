@@ -91,6 +91,15 @@
   },
   {
     "year": 2026,
+    "month": 10,
+    "title": "CLRe: A Synergistic Dual-Engine Framework for One-Step Retrosynthesis Prediction",
+    "journal": "Advanced Science",
+    "doi": "10.1002/advs.76827",
+    "url": "https://doi.org/10.1002/advs.76827",
+    "is_preprint": false
+  },
+  {
+    "year": 2026,
     "month": 9,
     "title": "Single-atom edge site evolution in layered supports: a first-principles investigation",
     "journal": "Science China Chemistry",
@@ -123,15 +132,6 @@
     "journal": "Materials Characterization",
     "doi": "10.1016/j.matchar.2026.116509",
     "url": "https://doi.org/10.1016/j.matchar.2026.116509",
-    "is_preprint": false
-  },
-  {
-    "year": 2026,
-    "month": 7,
-    "title": "CLRe: A Synergistic Dual-Engine Framework for One-Step Retrosynthesis Prediction",
-    "journal": "Advanced Science",
-    "doi": "10.1002/advs.76827",
-    "url": "https://doi.org/10.1002/advs.76827",
     "is_preprint": false
   },
   {
