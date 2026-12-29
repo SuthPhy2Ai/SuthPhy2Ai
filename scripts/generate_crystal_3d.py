@@ -54,7 +54,7 @@ def fetch_via_graphql(username: str, token: str) -> tuple[list[list[dict]], int]
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "SuthPhy2Ai-Crystal-Lattice-3D/2.1",
+            "User-Agent": "SuthPhy2Ai-Crystal-Lattice-3D/2.2",
         },
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
@@ -155,10 +155,13 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
             "axis_text": "#64748b",
             "slab_shadow": "rgba(2, 6, 23, 0.65)",
             "base_top": "#122038",
-            "base_crest": "#1d3b63",
+            "base_crest": "#1f477d",
             "base_left": "#0c1526",
             "base_right": "#080e1c",
             "base_stroke": "#1e3458",
+            "base_crest_stroke": "#38bdf8",
+            "crest_sheen": "#7dd3fc",
+            "crest_sheen_op": "0.14",
             "halo_top": "#155e75",
             "halo_left": "#0e3f52",
             "halo_right": "#092738",
@@ -170,7 +173,6 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
                 4: ("#c084fc", "#7c3aed", "#4c1d95", "#f3e8ff", "#ffffff"),
             },
             "exciton": "#7dd3fc",
-            "scan_beam": "#38bdf8",
         }
     else:
         pal = {
@@ -197,6 +199,9 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
             "base_left": "#cbd5e1",
             "base_right": "#94a3b8",
             "base_stroke": "#f8fafc",
+            "base_crest_stroke": "#7dd3fc",
+            "crest_sheen": "#bae6fd",
+            "crest_sheen_op": "0.20",
             "halo_top": "#7dd3fc",
             "halo_left": "#38bdf8",
             "halo_right": "#0284c7",
@@ -208,7 +213,6 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
                 4: ("#9333ea", "#7e22ce", "#581c87", "#e9d5ff", "#faf5ff"),
             },
             "exciton": "#0284c7",
-            "scan_beam": "#0284c7",
         }
 
     num_weeks = len(weeks)
@@ -229,9 +233,9 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
                 if cnt > max_count:
                     max_count = cnt
 
-    # Balanced compact vertical framing (zero cluttered floating charts)
-    x0, y0 = 128.0, 128.0
-    ew_x, ew_y = 15.1, 1.06
+    # Balanced compact isometric framing (symmetric left/right margins, clear Sun/Wed/Sat labels)
+    x0, y0 = 152.0, 128.0
+    ew_x, ew_y = 14.7, 1.06
     ed_x, ed_y = -10.6, 10.5
     u_x, u_y = ew_x * 0.84, ew_y * 0.84
     v_x, v_y = ed_x * 0.82, ed_y * 0.82
@@ -257,12 +261,16 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
     top_spires = sorted(active_sites, key=lambda item: (item[2], item[0]), reverse=True)[:12]
     top_spire_set = {(w, d) for w, d, _, _ in top_spires}
 
+    # Unified coherent traveling acoustic phonon period (seconds)
+    wave_period = 4.4
+
     for w, d in ordered_coords:
         cell = grid[(w, d)]
         cnt = cell["count"]
         lvl = cell["level"]
         bx, by = base_xy(w, d)
-        delay = -round((w * 0.072 + d * 0.095) % 3.4, 2)
+        phase = (w * 0.115 + d * 0.155) % wave_period
+        delay = -round((wave_period - phase) % wave_period, 2)
 
         if cnt > 0:
             norm_c = math.log1p(cnt) / math.log1p(max(max_count, 6))
@@ -271,6 +279,7 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
             cls_name = "sp"
             stroke_w = "0.9"
             is_plain_sub = False
+            is_halo_sub = False
         else:
             halo = compute_halo(w, d)
             h = 5.4 + 7.5 * halo
@@ -280,12 +289,14 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
                 c_right = lerp_hex(pal["base_right"], pal["halo_right"], halo)
                 c_stroke = lerp_hex(pal["base_stroke"], pal["halo_stroke"], halo * 0.85)
                 is_plain_sub = False
+                is_halo_sub = True
             else:
                 c_top = pal["base_top"]
                 c_left = pal["base_left"]
                 c_right = pal["base_right"]
                 c_stroke = pal["base_stroke"]
                 is_plain_sub = True
+                is_halo_sub = False
             c_core = ""
             cls_name = "pw"
             stroke_w = "0.6"
@@ -321,11 +332,17 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
                 f'style="animation-delay:{delay:.2f}s" />'
             )
             if (w, d) in top_spire_set:
-                ex_delay = -round((w * 0.31 + d * 0.47) % 2.8, 2)
+                ex_delay = -round((w * 0.31 + d * 0.47) % 3.2, 2)
                 exciton_elems.append(
                     f'<circle cx="{cx_t:.1f}" cy="{cy_t - 3:.1f}" r="1.9" fill="{pal["exciton"]}" '
                     f'class="ex" style="animation-delay:{ex_delay:.2f}s" />'
                 )
+        elif is_halo_sub:
+            cap_extra = (
+                f'<polygon points="{pts_top}" fill="{pal["crest_sheen"]}" '
+                f'stroke="{pal["base_crest_stroke"]}" stroke-width="0.75" stroke-linejoin="round" '
+                f'class="hg" style="animation-delay:{delay:.2f}s" />'
+            )
 
         prism_elems.append(
             f'<g class="{cls_name}" style="animation-delay:{delay:.2f}s">'
@@ -365,7 +382,7 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
 
     day_labels = []
     for d_idx, d_name in [(0, "Sun"), (3, "Wed"), (6, "Sat")]:
-        dx, dy = base_xy(-1.8, d_idx + 0.55)
+        dx, dy = base_xy(-3.0, d_idx + 0.55)
         day_labels.append(
             f'<text x="{dx:.1f}" y="{dy:.1f}" text-anchor="end" '
             f'font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" '
@@ -393,37 +410,35 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
     <style>
       @keyframes phononWave {{
         0%, 100% {{ transform: translateY(0px); }}
-        50% {{ transform: translateY(-8.5px); }}
+        50% {{ transform: translateY(-7.2px); }}
       }}
       @keyframes tileCrest {{
-        0%, 100% {{ fill: {pal["base_top"]}; }}
-        50% {{ fill: {pal["base_crest"]}; }}
+        0%, 100% {{ fill: {pal["base_top"]}; stroke: {pal["base_stroke"]}; }}
+        50% {{ fill: {pal["base_crest"]}; stroke: {pal["base_crest_stroke"]}; }}
+      }}
+      @keyframes haloCrest {{
+        0%, 100% {{ opacity: 0; }}
+        50% {{ opacity: {pal["crest_sheen_op"]}; }}
       }}
       @keyframes spireMode {{
         0%, 100% {{ transform: translateY(0px); }}
-        50% {{ transform: translateY(-12px); }}
+        50% {{ transform: translateY(-10.2px); }}
       }}
       @keyframes apexGlow {{
-        0%, 100% {{ opacity: 0.25; }}
-        50% {{ opacity: 0.85; }}
+        0%, 100% {{ opacity: 0.22; }}
+        50% {{ opacity: 0.88; }}
       }}
       @keyframes excitonRise {{
         0% {{ transform: translateY(0px); opacity: 0; }}
-        22% {{ opacity: 0.95; }}
-        100% {{ transform: translateY(-26px); opacity: 0; }}
+        22% {{ opacity: 0.92; }}
+        100% {{ transform: translateY(-25px); opacity: 0; }}
       }}
-      @keyframes laserSweep {{
-        0% {{ transform: translateX(-180px); opacity: 0; }}
-        12% {{ opacity: 0.65; }}
-        88% {{ opacity: 0.65; }}
-        100% {{ transform: translateX(920px); opacity: 0; }}
-      }}
-      .pw {{ animation: phononWave 3.4s ease-in-out infinite; }}
-      .tc {{ animation: tileCrest 3.4s ease-in-out infinite; }}
-      .sp {{ animation: spireMode 2.7s ease-in-out infinite; }}
-      .gl {{ animation: apexGlow 2.7s ease-in-out infinite; }}
-      .ex {{ animation: excitonRise 2.8s ease-out infinite; }}
-      .sw {{ animation: laserSweep 7.2s ease-in-out infinite; }}
+      .pw {{ animation: phononWave {wave_period}s cubic-bezier(0.37, 0, 0.63, 1) infinite; }}
+      .tc {{ animation: tileCrest {wave_period}s cubic-bezier(0.37, 0, 0.63, 1) infinite; }}
+      .hg {{ animation: haloCrest {wave_period}s cubic-bezier(0.37, 0, 0.63, 1) infinite; }}
+      .sp {{ animation: spireMode {wave_period}s cubic-bezier(0.37, 0, 0.63, 1) infinite; }}
+      .gl {{ animation: apexGlow {wave_period}s cubic-bezier(0.37, 0, 0.63, 1) infinite; }}
+      .ex {{ animation: excitonRise 3.2s ease-out infinite; }}
     </style>
 
     <linearGradient id="crystBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -441,12 +456,6 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
       <stop offset="0%" stop-color="{pal["glow_violet"]}" stop-opacity="0.11" />
       <stop offset="100%" stop-color="{pal["glow_violet"]}" stop-opacity="0" />
     </radialGradient>
-
-    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{pal["scan_beam"]}" stop-opacity="0" />
-      <stop offset="50%" stop-color="{pal["scan_beam"]}" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="{pal["scan_beam"]}" stop-opacity="0" />
-    </linearGradient>
 
     <pattern id="bgLattice" width="36" height="36" patternUnits="userSpaceOnUse">
       <path d="M 36 0 L 0 0 0 36" fill="none" stroke="{pal["grid"]}" stroke-opacity="{pal["grid_op"]}" stroke-width="0.9" />
@@ -484,14 +493,11 @@ def generate_crystal_svg(weeks: list[list[dict]], total_contribs: int, mode: str
     <!-- Crystallographic Slab Drop Shadow -->
     <polygon points="{slab_shadow_pts}" fill="{pal["slab_shadow"]}" />
 
-    <!-- 3D Depth-Sorted Isometric Crystal Prisms & Phonon Modes -->
+    <!-- 3D Depth-Sorted Isometric Crystal Prisms & Coherent Phonon Modes -->
     <g>
       {prisms_str}
       {excitons_str}
     </g>
-
-    <!-- Traveling Bragg Wavefront Sweep Overlay -->
-    <polygon points="40,95 155,95 95,264 -20,264" fill="url(#sweepGrad)" class="sw" />
 
     <!-- Crystallographic Axes Labels -->
     {days_str}
