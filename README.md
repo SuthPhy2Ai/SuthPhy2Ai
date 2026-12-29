@@ -37,11 +37,9 @@ All interactive visualizers below run directly in the browser on GitHub Pages:
 
 | Interactive Tool | Core Capability | Live Access |
 | :--- | :--- | :---: |
-| **🌐 E3NN Spherical Harmonics Visualizer** | Real-time interactive 3D rendering of (<i>l</i>, <i>m</i>) spherical harmonics basis functions in `E(3)`-equivariant neural networks | [![Launch](https://img.shields.io/badge/Launch_3D_Demo-0ea5e9?style=flat-square&logo=webgl&logoColor=white)](https://suthphy2ai.github.io/personal-website/e3nn-viz/) |
-| **⚡ DeePAW · Charge Density Predictor** | Sub-angstrom crystalline charge density representation integrating the PAW formalism with `E(3)`-equivariant GNNs | [![Launch](https://img.shields.io/badge/Launch_Demo-8b5cf6?style=flat-square&logo=atom&logoColor=white)](https://suthphy2ai.github.io/personal-website/deepaw/) |
-| **🧭 DeePAW Ecosystem** | Interactive electronic-step architecture spanning DeePAW ρ(r), KS/OFFlow, AISCF (NNSCF/NNXC), and RSI AI Agent Router across 7 rainbow property domains | [![Explore](https://img.shields.io/badge/Electronic_Ecosystem-0d9488?style=flat-square&logo=googlechrome&logoColor=white)](https://suthphy2ai.github.io/personal-website/deepaw-ecosystem/) |
-| **⚛️ AtomicFlow Ecosystem** | Interactive ionic-step architecture uniting AtomicFlow / AtomicFlow-F, CVNO continuous-time dynamics, EPIC epistemic UQ, and RSI AI Agent Router | [![Explore](https://img.shields.io/badge/Ionic_Ecosystem-0284c7?style=flat-square&logo=googlechrome&logoColor=white)](https://suthphy2ai.github.io/personal-website/atomicflow-ecosystem/) |
-| **💎 CrystaLogic AI** | Deep-learning-assisted 3D crystal structure generation, symmetry inspection, and interactive unit-cell editing | [![Launch](https://img.shields.io/badge/Launch_Demo-10b981?style=flat-square&logo=codepen&logoColor=white)](https://suthphy2ai.github.io/personal-website/crystalogic-ai/) |
+| **🌐 E3NN Spherical Harmonics Visualizer** | Real-time 3D (<i>l</i>, <i>m</i>) basis for `E(3)` GNNs | [![Launch](https://img.shields.io/badge/Launch_3D_Demo-0ea5e9?style=flat-square&logo=webgl&logoColor=white)](https://suthphy2ai.github.io/personal-website/e3nn-viz/) |
+| **🧭 DeePAW Ecosystem** | Electronic-step: ρ(r), KS/OFFlow, AISCF & RSI | [![Explore](https://img.shields.io/badge/Electronic_Ecosystem-0d9488?style=flat-square&logo=googlechrome&logoColor=white)](https://suthphy2ai.github.io/personal-website/deepaw-ecosystem/) |
+| **⚛️ AtomicFlow Ecosystem** | Ionic-step: AtomicFlow/-F, CVNO, EPIC UQ & RSI | [![Explore](https://img.shields.io/badge/Ionic_Ecosystem-0284c7?style=flat-square&logo=googlechrome&logoColor=white)](https://suthphy2ai.github.io/personal-website/atomicflow-ecosystem/) |
 
 ---
 
