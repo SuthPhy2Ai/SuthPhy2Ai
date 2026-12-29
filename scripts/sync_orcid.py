@@ -9,6 +9,7 @@ Zero third-party dependencies (uses Python standard library only).
 """
 
 from __future__ import annotations
+import datetime as dt
 import html
 import json
 import re
@@ -24,7 +25,8 @@ OPENALEX_API_URL = (
     "type:article|preprint|review|book-chapter&sort=publication_date:desc&per-page=100"
     "&select=doi,title,publication_year,publication_date,type,primary_location"
 )
-FEATURED_COUNT = 11
+RECENT_MONTHS = 3
+MIN_FEATURED_FALLBACK = 5
 
 
 def fetch_json(url: str, headers: dict[str, str], retries: int = 3) -> dict:
@@ -237,23 +239,40 @@ def format_entry(item: dict) -> str:
     return f"- `{yr_str}` · {title_md} — *{item['journal']}*"
 
 
+def recent_cutoff_ym(months: int = RECENT_MONTHS) -> tuple[int, int]:
+    # Use UTC+8 (CST) calendar date to compute the inclusive rolling N-month window
+    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date()
+    total_m = today.year * 12 + (today.month - 1) - (months - 1)
+    return (total_m // 12, total_m % 12 + 1)
+
+
 def build_markdown_block(items: list[dict]) -> str:
-    featured = items[:FEATURED_COUNT]
-    older = items[FEATURED_COUNT:]
+    cutoff_y, cutoff_m = recent_cutoff_ym(RECENT_MONTHS)
+    featured = [
+        it for it in items
+        if (it["year"], it["month"] or 12) >= (cutoff_y, cutoff_m)
+    ]
+    used_window = True
+    if not featured:
+        featured = items[:MIN_FEATURED_FALLBACK]
+        used_window = False
+    featured_ids = {id(it) for it in featured}
+    older = [it for it in items if id(it) not in featured_ids]
 
     lines = [format_entry(it) for it in featured]
     if older:
         lines.append("")
         lines.append(
-            f"<details>\n<summary><b>📚 View Earlier &amp; Co-Authored Publications ({len(older)} more · Adv. Sci., npj Comput. Mater., Commun. Phys., PRB, APL, ...)</b></summary>\n"
+            f"<details>\n<summary><b>📚 View Earlier Publications ({len(older)} more · Sci. China Chem., npj Comput. Mater., Commun. Phys., PRB, APL, ...)</b></summary>\n"
         )
         for it in older:
             lines.append(format_entry(it))
         lines.append("\n</details>")
 
     lines.append("")
+    window_note = f"Showing last {RECENT_MONTHS} months (<b>{len(featured)}</b>) · " if used_window else ""
     lines.append(
-        f"<sub>🔄 Synced with <a href=\"https://scholar.google.com/citations?user={SCHOLAR_ID}\">Google Scholar</a> "
+        f"<sub>🔄 {window_note}Synced with <a href=\"https://scholar.google.com/citations?user={SCHOLAR_ID}\">Google Scholar</a> "
         f"&amp; <a href=\"https://orcid.org/{ORCID_ID}\">ORCID ({ORCID_ID})</a> · Total publications: <b>{len(items)}</b></sub>"
     )
     return "\n".join(lines)

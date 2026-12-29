@@ -71,7 +71,7 @@ All interactive visualizers below run directly in the browser on GitHub Pages:
 - `2026.10` · [**CLRe: A Synergistic Dual-Engine Framework for One-Step Retrosynthesis Prediction**](https://doi.org/10.1002/advs.76827) — *Advanced Science*
 
 <details>
-<summary><b>📚 View Earlier &amp; Co-Authored Publications (34 more · Adv. Sci., npj Comput. Mater., Commun. Phys., PRB, APL, ...)</b></summary>
+<summary><b>📚 View Earlier Publications (34 more · Sci. China Chem., npj Comput. Mater., Commun. Phys., PRB, APL, ...)</b></summary>
 
 - `2026.09` · [**Single-atom edge site evolution in layered supports: a first-principles investigation**](https://doi.org/10.1007/s11426-026-3661-8) — *Science China Chemistry*
 - `2026.08` · [**A comprehensive Hirshfeld and iterative-Hirshfeld dataset for 5080 inorganic materials from first-principles calculations**](https://doi.org/10.1016/j.dib.2026.113228) — *Data in Brief*
@@ -110,5 +110,5 @@ All interactive visualizers below run directly in the browser on GitHub Pages:
 
 </details>
 
-<sub>🔄 Synced with <a href="https://scholar.google.com/citations?user=bsRniFcAAAAJ">Google Scholar</a> &amp; <a href="https://orcid.org/0000-0003-3092-2535">ORCID (0000-0003-3092-2535)</a> · Total publications: <b>45</b></sub>
+<sub>🔄 Showing last 3 months (<b>11</b>) · Synced with <a href="https://scholar.google.com/citations?user=bsRniFcAAAAJ">Google Scholar</a> &amp; <a href="https://orcid.org/0000-0003-3092-2535">ORCID (0000-0003-3092-2535)</a> · Total publications: <b>45</b></sub>
 <!-- ORCID-PUBS:END -->
