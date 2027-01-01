@@ -53,11 +53,12 @@ All interactive visualizers below run directly in the browser on GitHub Pages:
   </picture>
 </div>
 
----
+<!-- [HIDDEN] Selected & Latest Publications (uncomment & restore ORCID-PUBS markers to re-enable)
+<hr />
 
 ### 📄 Selected & Latest Publications
 
-<!-- ORCID-PUBS:START -->
+[ORCID-PUBS:START]
 - `2026.12` · [**Force-free crystal relaxation and conservative lattice dynamics via geometric deep learning**](https://doi.org/10.26434/chemrxiv.15015156/v1) — *ChemRxiv Preprint*
 - `2026.12` · [**Certifiable equivariant motif flow and torque readout for frustrated magnetism**](https://doi.org/10.21203/rs.3.rs-12063938/v1) — *Research Square Preprint*
 - `2026.12` · [**PathRefiner: One-Step Reaction Path Refinement Driven by Physical Drift Fields**](https://arxiv.org/abs/2612.34669) — *arXiv:2612.34669*
@@ -111,4 +112,5 @@ All interactive visualizers below run directly in the browser on GitHub Pages:
 </details>
 
 <sub>🔄 Showing last 3 months (<b>11</b>) · Synced with <a href="https://scholar.google.com/citations?user=bsRniFcAAAAJ">Google Scholar</a> &amp; <a href="https://orcid.org/0000-0003-3092-2535">ORCID (0000-0003-3092-2535)</a> · Total publications: <b>45</b></sub>
-<!-- ORCID-PUBS:END -->
+[ORCID-PUBS:END]
+-->

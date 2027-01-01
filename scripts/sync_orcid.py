@@ -286,7 +286,8 @@ def main() -> None:
     start_tag = "<!-- ORCID-PUBS:START -->"
     end_tag = "<!-- ORCID-PUBS:END -->"
     if start_tag not in readme_text or end_tag not in readme_text:
-        raise RuntimeError(f"Markers {start_tag} / {end_tag} not found in {readme_path}")
+        print("Publications section is currently commented out/hidden in README.md; skipping sync.")
+        return
 
     curated = load_curated(repo_root)
     live_lists: list[list[dict]] = []
