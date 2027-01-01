@@ -25,9 +25,7 @@
 
 ### 👋 About Me
 
-Freshly minted **Ph.D. in Materials Informatics** (Shanghai University)—still trying to convince stubborn neural networks to respect crystallographic space groups and Schrödinger's equation *(spoiler: symmetry helps a lot)*.
-
-By day, I compress millions of DFT core-hours into millisecond equivariant models for electron densities, Hamiltonians, and crystal generation; by night, I turn quantum orbitals and crystal lattices into the interactive browser toys below.
+Building **symmetry-equivariant deep learning** for *ab initio* electronic structure, crystal dynamics, and autonomous materials discovery—and turning quantum physics into the interactive browser labs below.
 
 ---
 
